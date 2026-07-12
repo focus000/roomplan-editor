@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>RoomPlan 编辑器</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="topbar">
+  <span id="title">RoomPlan 编辑器</span>
+  <span id="hint">单击选中 · 拖方块手柄改尺寸(⌥对称) · 拖本体移动 · 拖圆环旋转 · ⌘Z 撤销 · ⌫ 删除</span>
+  <span class="spacer"></span>
+  <span id="editedCount"></span>
+  <select id="selAdd" title="添加家具">
+    <option value="">＋ 添加家具…</option>
+  </select>
+  <button id="btnUndo" title="撤销 (⌘Z)">↩︎ 撤销</button>
+  <button id="btnRedo" title="重做 (⇧⌘Z)">↪︎ 重做</button>
+  <button id="btnResetAll">恢复全部</button>
+  <button id="btnTop" title="顶视图 (T)">顶视图</button>
+  <button id="btnExport" class="primary">导出 JSON + USDZ</button>
+</div>
+
+<div id="main">
+  <div id="viewport">
+    <canvas id="canvas"></canvas>
+    <div id="overlay"></div>
+    <div id="dragTip"></div>
+  </div>
+
+  <div id="sidebar">
+    <div id="inspector" class="hidden">
+      <div class="sec-title">选中项
+        <button id="btnDelete" class="mini danger" title="删除 (⌫)">删除</button>
+        <button id="btnResetItem" class="mini">恢复原始</button>
+      </div>
+      <div id="inspName" class="insp-name"></div>
+      <div class="grid3">
+        <label>宽 X (m)<input id="inW" type="number" step="0.01" min="0.02"></label>
+        <label>高 Y (m)<input id="inH" type="number" step="0.01" min="0.02"></label>
+        <label>深 Z (m)<input id="inD" type="number" step="0.01" min="0.02"></label>
+      </div>
+      <div class="grid3">
+        <label>位置 X<input id="inPX" type="number" step="0.01"></label>
+        <label>位置 Y<input id="inPY" type="number" step="0.01"></label>
+        <label>位置 Z<input id="inPZ" type="number" step="0.01"></label>
+      </div>
+      <div class="grid3">
+        <label>旋转 Y (°)<input id="inRY" type="number" step="1"></label>
+        <label class="span2 orig" id="inspOrig"></label>
+      </div>
+      <div class="note">改“高”时底部保持不动；改宽/深以中心缩放。</div>
+    </div>
+
+    <div class="sec-title">元素列表
+      <label class="mini-toggle"><input type="checkbox" id="chkWalls" checked>墙</label>
+      <label class="mini-toggle"><input type="checkbox" id="chkArch" checked>门窗</label>
+    </div>
+    <div id="itemList"></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
