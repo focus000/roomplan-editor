@@ -1,5 +1,7 @@
 # RoomPlan 编辑器
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 可视化编辑 iOS [RoomPlan](https://developer.apple.com/augmented-reality/roomplan/) 导出的房间数据（JSON + USDZ）：
 拖拽修正家具尺寸/位置/朝向，删除误识别的元素，添加漏扫的家具，然后把修改同步导出回 JSON 和 USDZ。
 
@@ -89,4 +91,4 @@ RoomPlan 的 USDZ 内部全部是 ASCII `.usda` 文件——每个墙/门/窗/�
 
 ## License
 
-MIT
+MITNC-1.0 (`LICENSE`)
